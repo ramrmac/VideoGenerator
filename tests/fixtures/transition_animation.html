@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#101820}.card{width:80px;height:80px;background:#fc4;
+transition:transform 1s ease-in-out,background 1s linear}
+body.ready .card{transform:translate(200px,100px) rotate(45deg);background:#4cf}
+</style></head><body><div class="card"></div><script>
+setTimeout(()=>document.body.classList.add("ready"),100);
+</script></body></html>

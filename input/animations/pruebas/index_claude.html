@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 PEDIDOS, 45 SEGUNDOS</title>
+<style>
+  :root{
+    --bg:#111827; --yellow:#F59E0B; --red:#EF4444; --green:#22C55E; --text:#FFFFFF;
+  }
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{
+    position:relative;width:1080px;height:1920px;flex:none;
+    background:var(--bg);color:var(--text);overflow:hidden;
+    font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;
+    transform-origin:center center;
+  }
+  #title{
+    position:absolute;top:150px;left:60px;right:60px;text-align:center;
+    font-size:112px;line-height:1.1;font-weight:900;color:var(--text);
+    transform:translateY(-500px);
+  }
+  #sub{
+    position:absolute;top:470px;left:0;right:0;text-align:center;
+    font-size:64px;font-weight:700;color:var(--yellow);
+  }
+  #count{
+    position:absolute;top:600px;left:0;right:0;text-align:center;
+    font-size:420px;line-height:1;font-weight:900;color:var(--text);
+    font-variant-numeric:tabular-nums;
+  }
+  #barbox{
+    position:absolute;top:1080px;left:90px;right:90px;height:48px;
+    background:rgba(255,255,255,.12);border-radius:24px;overflow:hidden;
+  }
+  #bar{height:100%;width:100%;background:var(--green);border-radius:24px}
+  #cards{
+    position:absolute;top:1190px;left:90px;right:90px;
+    display:flex;flex-direction:column;gap:24px;
+  }
+  .card{
+    height:118px;border-radius:28px;background:rgba(255,255,255,.08);
+    border-left:14px solid var(--red);
+    display:flex;align-items:center;gap:32px;padding:0 40px;
+    font-size:56px;font-weight:800;color:var(--text);
+    opacity:0;transform:translateX(-80px) scale(.96);
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .card.on{opacity:1;transform:none}
+  .card .e{font-size:68px}
+  #btn{
+    position:absolute;bottom:130px;left:150px;right:150px;height:150px;
+    border-radius:75px;background:var(--yellow);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-size:68px;font-weight:900;letter-spacing:4px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <div id="title">3 PEDIDOS, 45 SEGUNDOS</div>
+    <div id="sub">¿Lo logro?</div>
+    <div id="count">45</div>
+    <div id="barbox"><div id="bar"></div></div>
+    <div id="cards">
+      <div class="card"><span class="e">🍔</span><span>Pedido 1</span></div>
+      <div class="card"><span class="e">🍔</span><span>Pedido 2</span></div>
+      <div class="card"><span class="e">🍔</span><span>Pedido 3</span></div>
+    </div>
+    <div id="btn">EMPEZAR</div>
+  </div>
+</div>
+<script>
+  const stage = document.getElementById('stage');
+  const title = document.getElementById('title');
+  const count = document.getElementById('count');
+  const bar   = document.getElementById('bar');
+  const btn   = document.getElementById('btn');
+  const cards = document.querySelectorAll('.card');
+
+  function fit(){
+    const s = Math.min(innerWidth/1080, innerHeight/1920);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+
+  const LOOP = 10;
+  const start = performance.now();
+  const ease = x => 1 - Math.pow(1 - x, 3);
+
+  function frame(now){
+    const t = ((now - start) / 1000) % LOOP;
+
+    // 1. Título entra desde arriba en 0.5 s
+    const p = Math.min(t / 0.5, 1);
+    title.style.transform = 'translateY(' + (-500 * (1 - ease(p))) + 'px)';
+
+    // 2. Contador 45 -> 0
+    count.textContent = Math.round(45 * (1 - t / LOOP));
+
+    // 3. Barra verde se vacía en 10 s
+    bar.style.width = (100 * (1 - t / LOOP)) + '%';
+
+    // 4. Tarjetas: una cada 1 s
+    cards.forEach((c, i) => c.classList.toggle('on', t >= i + 1));
+
+    // 5. Botón parpadea en amarillo
+    btn.style.opacity = (Math.floor(t / 0.5) % 2 === 0) ? 1 : 0.25;
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

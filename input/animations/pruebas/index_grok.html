@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 PEDIDOS, 45 SEGUNDOS</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .reel {
+    width: 1080px;
+    height: 1920px;
+    background: #111827;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+  .title {
+    font-size: 72px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+  .subtitle {
+    font-size: 42px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 60px;
+  }
+  .counter {
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 40px;
+    color: #F59E0B;
+  }
+  .progress-wrap {
+    width: 720px;
+    height: 28px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 100%;
+    background: #22C55E;
+    border-radius: 999px;
+    transform-origin: left center;
+  }
+  .cards {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 90px;
+  }
+  .card {
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.08);
+    border: 3px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.6) translateY(40px);
+  }
+  .card .emoji {
+    font-size: 72px;
+    margin-bottom: 12px;
+  }
+  .card .label {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .btn {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 28px 80px;
+    border: none;
+    border-radius: 999px;
+    background: #F59E0B;
+    color: #111827;
+    cursor: default;
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="reel">
+    <div class="title" id="title">3 PEDIDOS, 45 SEGUNDOS</div>
+    <div class="subtitle">¿Lo logro?</div>
+    <div class="counter" id="counter">45</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+    <div class="cards">
+      <div class="card" id="card1">
+        <div class="emoji">🍔</div>
+        <div class="label">Pedido 1</div>
+      </div>
+      <div class="card" id="card2">
+        <div class="emoji">🍔</div>
+        <div class="label">Pedido 2</div>
+      </div>
+      <div class="card" id="card3">
+        <div class="emoji">🍔</div>
+        <div class="label">Pedido 3</div>
+      </div>
+    </div>
+    <button class="btn" id="btn">EMPEZAR</button>
+  </div>
+
+<script>
+  const title = document.getElementById('title');
+  const counterEl = document.getElementById('counter');
+  const bar = document.getElementById('bar');
+  const cards = [
+    document.getElementById('card1'),
+    document.getElementById('card2'),
+    document.getElementById('card3')
+  ];
+  const btn = document.getElementById('btn');
+
+  let startTime = null;
+  const DURATION = 10000;
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function reset() {
+    title.style.transition = 'none';
+    title.style.opacity = '0';
+    title.style.transform = 'translateY(-120px)';
+
+    cards.forEach(c => {
+      c.style.transition = 'none';
+      c.style.opacity = '0';
+      c.style.transform = 'scale(0.6) translateY(40px)';
+    });
+
+    bar.style.transition = 'none';
+    bar.style.transform = 'scaleX(1)';
+
+    counterEl.textContent = '45';
+    btn.style.opacity = '1';
+    btn.style.background = '#F59E0B';
+  }
+
+  function animate(now) {
+    if (!startTime) startTime = now;
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / DURATION, 1);
+
+    // 1. Title enters in 0.5s
+    if (elapsed < 500) {
+      const p = easeOutCubic(elapsed / 500);
+      title.style.opacity = p;
+      title.style.transform = `translateY(${-120 * (1 - p)}px)`;
+    } else {
+      title.style.opacity = '1';
+      title.style.transform = 'translateY(0)';
+    }
+
+    // 2. Counter 45 → 0 over 10s
+    const count = Math.max(0, Math.ceil(45 * (1 - t)));
+    counterEl.textContent = count;
+
+    // 3. Progress bar empties in 10s
+    bar.style.transform = `scaleX(${1 - t})`;
+
+    // 4. Cards appear one every 1 second
+    cards.forEach((card, i) => {
+      const appearAt = (i + 1) * 1000;
+      if (elapsed >= appearAt) {
+        const localT = Math.min((elapsed - appearAt) / 400, 1);
+        const p = easeOutCubic(localT);
+        card.style.opacity = p;
+        card.style.transform = `scale(${0.6 + 0.4 * p}) translateY(${40 * (1 - p)}px)`;
+      }
+    });
+
+    // 5. Button blinks yellow
+    const blink = 0.55 + 0.45 * Math.sin(elapsed / 180);
+    btn.style.opacity = blink;
+    btn.style.background = '#F59E0B';
+
+    if (elapsed >= DURATION) {
+      reset();
+      startTime = now;
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  reset();
+  requestAnimationFrame(animate);
+</script>
+</body>
+</html>

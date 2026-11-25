@@ -1,0 +1,15 @@
+
+./canal
+
+./pruebas
+
+*.txt
+!requirements.txt
+__pycache__/
+.pytest_cache/
+.venv/
+output/temp/*
+output/videos/*
+!output/temp/.gitkeep
+!output/videos/.gitkeep
+logs/*.log

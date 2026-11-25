@@ -1,0 +1,28 @@
+{
+  "resolution": "vertical",
+  "resolutions": {
+    "vertical": [1080, 1920],
+    "horizontal": [1920, 1080],
+    "square": [1080, 1080]
+  },
+  "device_scale_factor": 1,
+  "fps": 30,
+  "duration": 10,
+  "start_time": 0,
+  "format": "mp4",
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "bitrate": null,
+  "pixel_format": "yuv420p",
+  "faststart": true,
+  "audio": null,
+  "input_dir": "input/animations",
+  "output_dir": "output/videos",
+  "temp_dir": "output/temp",
+  "log_dir": "logs",
+  "resource_timeout_ms": 30000,
+  "render_timeout_seconds": 300,
+  "capture_mode": "screenshot_sequence",
+  "overwrite": false
+}

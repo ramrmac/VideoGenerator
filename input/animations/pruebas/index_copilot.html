@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 PEDIDOS, 45 SEGUNDOS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #111827;
+      --yellow: #F59E0B;
+      --red: #EF4444;
+      --green: #22C55E;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--background);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .reel {
+      position: relative;
+      display: flex;
+      width: min(100vw, 56.25vh);
+      height: min(100vh, 177.7778vw);
+      max-width: 1080px;
+      max-height: 1920px;
+      aspect-ratio: 9 / 16;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.2%;
+      padding: 10% 8%;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--background);
+    }
+
+    h1 {
+      width: 100%;
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(2.2rem, 8.2vw, 5.8rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      text-align: center;
+      text-wrap: balance;
+      animation: title-in 10s ease-in-out infinite both;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--white);
+    }
+
+    .subtitle {
+      margin: -1.2% 0 0;
+      font-size: clamp(1.5rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+    }
+
+    .timer {
+      display: grid;
+      width: clamp(150px, 42vw, 380px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: clamp(7px, 1.1vw, 12px) solid var(--red);
+      border-radius: 50%;
+      background: var(--background);
+    }
+
+    .count {
+      font-size: clamp(5rem, 19vw, 11rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .progress-track {
+      width: 86%;
+      height: clamp(14px, 2.2vw, 24px);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      background: var(--background);
+    }
+
+    .progress {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .orders {
+      display: grid;
+      width: min(88%, 620px);
+      gap: clamp(12px, 2.5vw, 24px);
+    }
+
+    .order {
+      display: flex;
+      min-height: clamp(62px, 10vh, 108px);
+      align-items: center;
+      gap: 6%;
+      padding: 0 7%;
+      border: 2px solid var(--yellow);
+      border-radius: 20px;
+      background: var(--background);
+      font-size: clamp(1.25rem, 4.6vw, 2.7rem);
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+
+    .order.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .burger {
+      font-size: 1.25em;
+      line-height: 1;
+    }
+
+    .start {
+      margin-top: 1%;
+      padding: clamp(15px, 2.5vh, 25px) clamp(36px, 9vw, 76px);
+      border: 0;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--white);
+      font: inherit;
+      font-size: clamp(1.3rem, 4.6vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      animation: button-blink 1s ease-in-out infinite;
+    }
+
+    @keyframes title-in {
+      0% {
+        opacity: 0;
+        transform: translateY(-140%);
+      }
+      5% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes button-blink {
+      0%, 100% {
+        filter: brightness(1);
+        transform: scale(1);
+      }
+      50% {
+        filter: brightness(1.28);
+        transform: scale(1.045);
+      }
+    }
+
+    @media (max-height: 700px) {
+      .reel {
+        gap: 2%;
+        padding-block: 6%;
+      }
+
+      .timer {
+        width: clamp(120px, 28vh, 230px);
+      }
+
+      .order {
+        min-height: clamp(48px, 8vh, 72px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="reel">
+    <h1>3 PEDIDOS,<span>45 SEGUNDOS</span></h1>
+    <p class="subtitle">¿Lo logro?</p>
+    <div class="timer" aria-label="Contador">
+      <span class="count">45</span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress"></div>
+    </div>
+    <section class="orders" aria-label="Pedidos">
+      <div class="order"><span class="burger">🍔</span><span>Pedido 1</span></div>
+      <div class="order"><span class="burger">🍔</span><span>Pedido 2</span></div>
+      <div class="order"><span class="burger">🍔</span><span>Pedido 3</span></div>
+    </section>
+    <button class="start" type="button">EMPEZAR</button>
+  </main>
+  <script>
+    (() => {
+      const duration = 10000;
+      const count = document.querySelector(".count");
+      const progress = document.querySelector(".progress");
+      const orders = [...document.querySelectorAll(".order")];
+      let cycleStart = performance.now();
+
+      function animate(now) {
+        const elapsed = (now - cycleStart) % duration;
+        const seconds = elapsed / 1000;
+        const remaining = Math.ceil(45 * (1 - elapsed / duration));
+
+        count.textContent = String(Math.max(0, remaining));
+        progress.style.transform = `scaleX(${1 - elapsed / duration})`;
+        orders.forEach((order, index) => {
+          order.classList.toggle("visible", seconds >= index + 1);
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

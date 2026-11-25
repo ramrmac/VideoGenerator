@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 PEDIDOS, 45 SEGUNDOS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #111827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+.reel {
+    width: 1080px;
+    height: 1920px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 9 / 16;
+    background: #111827;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+}
+
+.content {
+    width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 65px;
+}
+
+.title {
+    color: #F59E0B;
+    font-size: clamp(36px, 7vw, 90px);
+    font-weight: 900;
+    text-align: center;
+    opacity: 0;
+    animation: enterTitle 0.5s ease-out forwards;
+}
+
+.subtitle {
+    color: #FFFFFF;
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: bold;
+}
+
+.counter {
+    color: #EF4444;
+    font-size: clamp(100px, 20vw, 240px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-container {
+    width: 100%;
+    height: 35px;
+    background: #374151;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 100%;
+    background: #22C55E;
+    border-radius: 30px;
+    transform-origin: left;
+    animation: progress 10s linear forwards;
+}
+
+.orders {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.order {
+    width: 100%;
+    min-height: 145px;
+    padding: 25px 40px;
+    background: #1F2937;
+    border: 4px solid #F59E0B;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    color: #FFFFFF;
+    font-size: clamp(28px, 5vw, 55px);
+    font-weight: bold;
+    opacity: 0;
+    transform: translateX(-100px);
+}
+
+.order:nth-child(1) {
+    animation: showOrder 0.5s ease-out 1s forwards;
+}
+
+.order:nth-child(2) {
+    animation: showOrder 0.5s ease-out 2s forwards;
+}
+
+.order:nth-child(3) {
+    animation: showOrder 0.5s ease-out 3s forwards;
+}
+
+.burger {
+    font-size: 75px;
+}
+
+.start-button {
+    margin-top: 30px;
+    padding: 35px 100px;
+    background: #F59E0B;
+    color: #111827;
+    border: none;
+    border-radius: 20px;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 900;
+    cursor: pointer;
+    animation: blink 0.8s infinite alternate;
+}
+
+@keyframes enterTitle {
+    from {
+        opacity: 0;
+        transform: translateY(-150px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes showOrder {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes blink {
+    from {
+        background: #F59E0B;
+        transform: scale(1);
+    }
+    to {
+        background: #FBBF24;
+        transform: scale(1.06);
+    }
+}
+
+@media (max-width: 600px) {
+    .content {
+        gap: 35px;
+    }
+
+    .order {
+        min-height: 90px;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .burger {
+        font-size: 45px;
+    }
+
+    .start-button {
+        padding: 20px 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="reel">
+    <main class="content">
+
+        <h1 class="title">3 PEDIDOS, 45 SEGUNDOS</h1>
+
+        <h2 class="subtitle">¿Lo logro?</h2>
+
+        <div class="counter" id="counter">45</div>
+
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="orders">
+            <div class="order">
+                <span class="burger">🍔</span>
+                <span>Pedido 1</span>
+            </div>
+
+            <div class="order">
+                <span class="burger">🍔</span>
+                <span>Pedido 2</span>
+            </div>
+
+            <div class="order">
+                <span class="burger">🍔</span>
+                <span>Pedido 3</span>
+            </div>
+        </div>
+
+        <button class="start-button" id="startButton">
+            EMPEZAR
+        </button>
+
+    </main>
+</div>
+
+<script>
+const DURATION = 10000;
+
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+const button = document.getElementById("startButton");
+
+let animationTimer;
+
+function startAnimation() {
+    clearInterval(animationTimer);
+
+    const startTime = performance.now();
+
+    counter.textContent = "45";
+
+    progress.style.animation = "none";
+    void progress.offsetWidth;
+    progress.style.animation = `progress ${DURATION}ms linear forwards`;
+
+    animationTimer = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, DURATION - elapsed);
+
+        counter.textContent = Math.ceil(
+            (remaining / DURATION) * 45
+        );
+
+        if (remaining <= 0) {
+            clearInterval(animationTimer);
+        }
+    }, 50);
+}
+
+button.addEventListener("click", startAnimation);
+
+startAnimation();
+</script>
+
+</body>
+</html>

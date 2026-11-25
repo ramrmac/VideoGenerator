@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>3 PEDIDOS, 45 SEGUNDOS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #111827;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    .reel {
+      width: 1080px;
+      height: 1920px;
+      background: #111827;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.35);
+      transform-origin: center center;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor principal con padding */
+    .content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding: 140px 60px 100px;
+    }
+
+    /* Título animado */
+    .title {
+      color: #FFFFFF;
+      font-size: 88px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      line-height: 1.1;
+      text-transform: uppercase;
+      width: 100%;
+      margin-bottom: 28px;
+      animation: slideDownTitle 0.5s ease-out both;
+      flex-shrink: 0;
+    }
+
+    @keyframes slideDownTitle {
+      0% {
+        opacity: 0;
+        transform: translateY(-200px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtítulo */
+    .subtitle {
+      color: #FFFFFF;
+      font-size: 54px;
+      font-weight: 500;
+      opacity: 0.9;
+      text-align: center;
+      margin-bottom: 80px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    /* Contador grande */
+    .counter {
+      color: #FFFFFF;
+      font-size: 200px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 30px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 8px;
+      flex-shrink: 0;
+      text-shadow: 0 0 40px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Barra de progreso */
+    .progress-container {
+      width: 100%;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 80px;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: #22C55E;
+      border-radius: 20px;
+      transform-origin: left center;
+      animation: drainProgress 10s linear infinite;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.7);
+    }
+
+    @keyframes drainProgress {
+      0% {
+        width: 100%;
+      }
+      100% {
+        width: 0%;
+      }
+    }
+
+    /* Tarjetas de pedidos */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 100%;
+      margin-bottom: 80px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+    }
+
+    .card {
+      background: #1F2937;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-radius: 36px;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      width: 720px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      animation: cardAppear 0.5s ease-out forwards;
+    }
+
+    .card:nth-child(1) {
+      animation-delay: 1s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 2s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 3s;
+    }
+
+    @keyframes cardAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card .emoji {
+      font-size: 80px;
+      line-height: 1;
+    }
+
+    .card .label {
+      color: #FFFFFF;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* Botón EMPEZAR */
+    .btn {
+      background: #F59E0B;
+      color: #111827;
+      border: none;
+      border-radius: 80px;
+      padding: 40px 120px;
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      cursor: default;
+      box-shadow: 0 12px 48px rgba(245, 158, 11, 0.5);
+      animation: pulseYellow 1.5s ease-in-out infinite;
+      margin-top: auto;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    @keyframes pulseYellow {
+      0%, 100% {
+        background: #F59E0B;
+        box-shadow: 0 12px 48px rgba(245, 158, 11, 0.5);
+        transform: scale(1);
+      }
+      50% {
+        background: #FBBF24;
+        box-shadow: 0 0 80px rgba(245, 158, 11, 0.9), 0 12px 48px rgba(245, 158, 11, 0.6);
+        transform: scale(1.03);
+      }
+    }
+
+    /* Ajuste de escala para que quepa visualmente en pantallas típicas */
+    @media (max-height: 1800px) {
+      .reel {
+        transform: scale(0.32);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .reel {
+        transform: scale(0.28);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .reel {
+        transform: scale(0.22);
+      }
+    }
+
+    /* Contenedor externo para centrar y permitir scroll si es necesario */
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: #111827;
+    }
+
+    /* Aseguramos que las animaciones se repitan en bucle */
+    .progress-bar {
+      animation: drainProgress 10s linear infinite;
+    }
+
+    /* El título tiene animación de entrada de 0.5s, pero no se repite en bucle,
+       pero como el bucle de 10s no reinicia el DOM, mantenemos la entrada una sola vez.
+       Para simular bucle completo, el contador y la barra sí son infinitos.
+       Las tarjetas aparecen con delay y se quedan visibles. */
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="reel">
+      <div class="content">
+        <h1 class="title">3 PEDIDOS, 45 SEGUNDOS</h1>
+        <p class="subtitle">¿Lo logro?</p>
+        
+        <div class="counter" id="counter">45</div>
+        
+        <div class="progress-container">
+          <div class="progress-bar"></div>
+        </div>
+        
+        <div class="cards">
+          <div class="card">
+            <span class="emoji">🍔</span>
+            <span class="label">Pedido 1</span>
+          </div>
+          <div class="card">
+            <span class="emoji">🍔</span>
+            <span class="label">Pedido 2</span>
+          </div>
+          <div class="card">
+            <span class="emoji">🍔</span>
+            <span class="label">Pedido 3</span>
+          </div>
+        </div>
+        
+        <button class="btn" id="startBtn" aria-label="Empezar">EMPEZAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Contador que baja de 45 a 0 en sincronía con la barra de 10s
+      // Queremos que en 10s baje de 45 a 0, así que cada segundo baja 4.5 unidades.
+      // Lo haremos con un intervalo que actualice cada 100ms para suavidad.
+      const counterEl = document.getElementById('counter');
+      let startTime = null;
+      const duration = 10000; // 10s
+      const startValue = 45;
+      const endValue = 0;
+
+      function updateCounter(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = (timestamp - startTime) % duration; // bucle cada 10s
+        const progress = elapsed / duration; // 0 a 1
+        const currentValue = Math.round(startValue - (startValue - endValue) * progress);
+        counterEl.textContent = currentValue;
+        requestAnimationFrame(updateCounter);
+      }
+
+      requestAnimationFrame(updateCounter);
+
+      // Opcional: reiniciar animación de las tarjetas cada 10s para que el bucle sea visualmente completo
+      // Pero como las tarjetas se animan una sola vez, el bucle no las reinicia.
+      // Para un efecto de bucle real de 10s, podríamos reiniciar las animaciones de las tarjetas cada 10s.
+      // Sin embargo, el requerimiento dice "animación en bucle de 10 segundos" y las tarjetas aparecen una cada 1 segundo.
+      // Si el bucle se reinicia, las tarjetas deberían volver a aparecer. Vamos a forzar el reinicio de las animaciones de las tarjetas cada 10s.
+      
+      const cards = document.querySelectorAll('.card');
+      
+      function resetCardAnimations() {
+        cards.forEach((card, index) => {
+          card.style.animation = 'none';
+          // Forzar reflow
+          void card.offsetHeight;
+          // Restaurar animación con delay correspondiente
+          card.style.animation = `cardAppear 0.5s ease-out forwards`;
+          card.style.animationDelay = `${1 + index}s`;
+        });
+      }
+
+      // Iniciar el ciclo de reinicio cada 10s, sincronizado con el contador
+      setInterval(() => {
+        // Reiniciar las tarjetas para que vuelvan a aparecer en el siguiente ciclo
+        resetCardAnimations();
+      }, 10000);
+
+      // También reiniciar las animaciones de las tarjetas al cargar (ya están definidas en CSS, pero aseguramos)
+      // Aseguramos que las tarjetas tengan la animación correcta al inicio.
+      // No es necesario porque el CSS ya las define.
+
+      // El botón ya tiene animación de parpadeo en CSS.
+
+      // Para que el título también se re-anime en cada ciclo, podríamos reiniciarlo, pero el requisito solo dice que entra desde arriba en 0.5s, 
+      // no especifica que se repita. Lo dejamos como entrada única.
+
+      // Sincronizar el reinicio de las tarjetas con el inicio del contador (primer ciclo)
+      // El contador empieza en 45 y baja, el intervalo de reinicio empieza a contar desde ahora.
+      // Para que coincida, reiniciamos las tarjetas al inicio y cada 10s.
+      
+      // Ajuste: el primer reinicio de tarjetas debe ocurrir a los 10s exactos desde el inicio.
+      // Como el setInterval se ejecuta a los 10s, 20s, etc., está bien.
+      
+      // También reiniciamos el contador visualmente al inicio (ya está en 45).
+      
+      // Por si acaso, forzamos que el contador se actualice al cargar.
+    })();
+  </script>
+</body>
+</html>

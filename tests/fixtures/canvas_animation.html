@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#111}canvas{width:100%;height:100%}</style></head>
+<body><canvas id="canvas" width="320" height="240"></canvas><script>
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+function draw(){const t=performance.now()/1000;ctx.fillStyle="#182030";ctx.fillRect(0,0,320,240);
+ctx.fillStyle="#f84";ctx.beginPath();ctx.arc(160+90*Math.sin(t),120,30,0,Math.PI*2);ctx.fill();
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script></body></html>

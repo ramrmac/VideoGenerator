@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#102030;color:white;font:48px Arial}
+</style></head><body><div id="counter">0</div><script>
+const started=performance.now();
+requestAnimationFrame(function tick(now){
+  document.querySelector("#counter").textContent=String(Math.floor(now-started));
+  requestAnimationFrame(tick);
+});
+</script></body></html>

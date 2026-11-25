@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#182030;color:white;font:48px Arial}
+#time{position:absolute;top:20px;left:20px}
+</style></head><body><div id="time">Animación cronometrada</div><script>
+const start=performance.now();function update(now){
+document.body.style.backgroundColor=`hsl(${Math.floor((now-start)/20)%360} 50% 20%)`;
+requestAnimationFrame(update)}requestAnimationFrame(update);
+</script></body></html>
