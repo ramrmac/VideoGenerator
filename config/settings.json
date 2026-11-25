@@ -7,7 +7,7 @@
   },
   "device_scale_factor": 1,
   "fps": 30,
-  "duration": 10,
+  "duration": 20,
   "start_time": 0,
   "format": "mp4",
   "codec": "libx264",

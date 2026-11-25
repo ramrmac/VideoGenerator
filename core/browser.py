@@ -63,6 +63,7 @@ class BrowserSession:
 
     def load_html(self, page: Page, html_path: Path) -> None:
         page.clock.install(time=0)
+        page.clock.pause_at(0)
         try:
             page.goto(html_path.resolve().as_uri(), wait_until="load")
             page.evaluate(

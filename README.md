@@ -38,14 +38,22 @@ python main.py --input "input/animations/prueba.html" --output "output/videos/pr
 El proyecto incluye `input/animations/prueba.html` como ejemplo listo para
 ejecutar con el comando de aceptación.
 
-Los parámetros omitidos toman los valores de `config/settings.json`. Ejemplos:
+Los parámetros omitidos toman los valores de `config/settings.json`. La duración
+predeterminada es ahora 20 segundos para completar el ciclo del HTML
+`select-bunker.html`, cuyo código define explícitamente `D=20`. Para otras
+animaciones, usa `--duration` con la duración de su edición; el renderizador no
+puede inferir de forma fiable la duración prevista de cualquier JavaScript.
+Ejemplos:
 
 ```powershell
 python main.py --input "canal/intro-canal.html" --resolution horizontal --fps 30 --duration 10
+python main.py --input "input/animations/select-bunker.html" --output "output/videos/select-bunker.mp4" --resolution horizontal
 python main.py --input "prueba.html" --output "videos/prueba.mp4" --resolution square --fps 60 --crf 20 --overwrite
 python main.py --input "prueba.html" --start-time 3 --duration 5
 python main.py --input "prueba.html" --audio "audio/musica.mp3" --open-output
 ```
+
+python main.py --input "input/select-bunker.html" --output "output/videos/select-bunker-20s.mp4" --resolution horizontal --duration 20 --overwrite
 
 ## Procesamiento por lotes
 
@@ -68,7 +76,7 @@ omitieron o fallaron.
 
 ## Configuración
 
-Edita `config/settings.json` para cambiar resolución, escala de dispositivo, FPS (30 o 60), tiempo de inicio, duración,
+Edita `config/settings.json` para cambiar resolución, escala de dispositivo, FPS (30 o 60), tiempo de inicio, duración
 CRF, códec, bitrate, pixel format, directorios, límites de espera, audio y
 sobrescritura. Las rutas relativas se resuelven desde la raíz del proyecto.
 Los perfiles iniciales son vertical (1080x1920), horizontal (1920x1080) y
@@ -84,9 +92,13 @@ cada fotograma. En su lugar:
 1. Playwright carga el HTML local en Chromium headless, esperando el evento
    `load`, las fuentes web y las imágenes.
 2. Se instala el reloj virtual de Playwright antes de cargar el documento.
-   Entre capturas el reloj avanza exactamente `1000 / FPS` milisegundos, lo que
-   permite progresar `requestAnimationFrame`, temporizadores, transiciones CSS
-   y animaciones basadas en `performance.now()` sin depender de pausas reales.
+   El reloj queda pausado durante la carga y la captura; entre fotogramas se
+   avanza exactamente `1000 / FPS` milisegundos. Así, las esperas reales del
+   navegador al tomar screenshots no se suman al tiempo de la animación.
+   `requestAnimationFrame`, temporizadores, transiciones CSS y código basado en
+   `performance.now()` progresan al mismo ritmo que los fotogramas exportados.
+   El primer ciclo de `requestAnimationFrame` se prepara antes de capturar para
+   evitar un fotograma inicial vacío.
 3. Cada fotograma se guarda como PNG en un directorio temporal y FFmpeg los
    codifica a una tasa constante.
 
@@ -123,8 +135,8 @@ Problemas frecuentes:
 
 Verificado localmente en Windows con Python 3.11, Chromium Playwright y FFmpeg:
 
-- [x] Render individual MP4 H.264 reproducible con 300 fotogramas.
-- [x] Resolución vertical 1080x1920, 30 FPS y duración de 10 s validadas.
+- [x] `select-bunker.html`: MP4 H.264 de 20 s, 600 fotogramas, 1920x1080 y 30 FPS.
+- [x] Captura sincronizada con el reloj de animación; la prueba de ciclo completo confirma que no reinicia antes del final.
 - [x] Fotogramas decodificables; pruebas visuales detectan contenido no negro.
 - [x] Lote continúa ante fallos, procesa subcarpetas y no sobrescribe por defecto.
-- [x] `python -m pytest -v`: 12 pruebas aprobadas, incluidas las integraciones reales.
+- [x] `python -m pytest -v`: 13 pruebas aprobadas, incluidas las integraciones reales.

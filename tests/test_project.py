@@ -30,6 +30,7 @@ def small_config(tmp_path: Path):
 def test_default_config_and_validation():
     config = load_config(ROOT / "config" / "settings.json")
     assert (config.width, config.height, config.fps) == (1080, 1920, 30)
+    assert config.duration == 20
     config.fps = 24
     with pytest.raises(ValueError, match="FPS"):
         validate_config(config)
@@ -94,6 +95,45 @@ def test_render_rejects_existing_output(tmp_path: Path):
     with pytest.raises(FileExistsError, match="ya existe"):
         Renderer(config).render(FIXTURES / "css_animation.html", output)
     assert output.read_bytes() == b"do not replace"
+
+
+@pytest.mark.integration
+def test_full_cycle_duration_does_not_restart_before_video_ends(tmp_path: Path):
+    config = small_config(tmp_path)
+    config.duration = 20
+    output = tmp_path / "videos" / "full-cycle.mp4"
+    Renderer(config).render(FIXTURES / "cycle_20_seconds.html", output)
+
+    ffmpeg = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+    sampled_frames = subprocess.run(
+        [
+            ffmpeg,
+            "-i",
+            str(output),
+            "-vf",
+            "scale=1:1",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-",
+        ],
+        capture_output=True,
+        check=True,
+        timeout=30,
+    ).stdout
+    red_levels = sampled_frames[0::3]
+    assert len(red_levels) == 20 * config.fps
+    assert 50 < red_levels[150] < 80
+    assert 115 < red_levels[300] < 145
+    assert 180 < red_levels[450] < 210
+    restarts = [
+        index
+        for index in range(1, len(red_levels))
+        if red_levels[index - 1] - red_levels[index] > 30
+    ]
+    assert len(restarts) == 1
+    assert restarts[0] > len(red_levels) * 0.95
 
 
 def test_batch_continues_after_invalid_html(tmp_path: Path):

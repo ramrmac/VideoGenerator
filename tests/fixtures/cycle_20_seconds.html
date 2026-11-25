@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{width:100%;height:100%;margin:0}
+</style></head><body><script>
+const duration = 20;
+const started = performance.now();
+function frame() {
+  const elapsed = (performance.now() - started) / 1000;
+  const cycleTime = elapsed % duration;
+  const red = Math.round(cycleTime / duration * 255);
+  document.body.style.backgroundColor = `rgb(${red},0,0)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
